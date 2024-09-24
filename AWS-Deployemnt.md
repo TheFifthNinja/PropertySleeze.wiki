@@ -23,23 +23,23 @@ For the second non-EC2 service, you need a different AWS service besides storage
 
 ## Deployment Architecture for Your Project:
 
-1. Frontend (React + Tailwind):
+### 1. Frontend (React + Tailwind):
 
     Deployed on Amazon S3, with files served via Amazon CloudFront.
     Reads/writes to Amazon S3 to store any static files (if needed).
 
-2. Kotlin Backend:
+### 2. Kotlin Backend:
 
     Deployed on EC2 (VM 1), running inside a Docker container.
     Connects to Postgres on EC2 (VM 2) for database operations.
     Reads/writes files (e.g., logs, media) to Amazon S3.
 
-3. Postgres Database:
+### 3. Postgres Database:
 
     Deployed on EC2 (VM 2).
     Acts as the main relational database for your backend.
 
-4. Additional Cloud Service:
+### 4. Additional Cloud Service:
 
     CloudFront: Used to serve your frontend with a global CDN for faster delivery.
     Alternatively, you can use Cognito for user authentication.
